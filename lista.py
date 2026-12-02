@@ -1,23 +1,44 @@
-Historial_navegacion = []
-Historial_navegacion.append("google.com")
-Historial_navegacion.append("youtube.com")
-Historial_navegacion.append("wikipedia.com")
+class Nodo:
+    def __init__(self, dato):
+        self.dato = dato
+        self.sig = None #Debe tener el nodo siguiente
+        self.ant = None #Debe apuntar al nodo anterior
 
-print("historial_cargado", Historial_navegacion)
-#OPERACION CIMA (TOP/PEEK)
 
-pagina_actual = Historial_navegacion[-1]
-print("pagina actual en pantalla;", pagina_actual)
+class ListaDoble:
+    def __init__(self):
+        self.cabeza = None
 
-#OPERACION DESAPILAR 
-pagina_cerrada = Historial_navegacion.pop()
-print("saliendo de", pagina_cerrada)
-print("historial despues de cerrar ´Atras´: ", Historial_navegacion)
+    def agregar(self, dato):
+        nuevo = Nodo(dato)
+        if not self.cabeza:
+            self.cabeza = nuevo
+            return
 
-#TAMAÑO DE LA PILA
-total_paginas = len(Historial_navegacion)
-print("Paginas previas guardadas: ", total_paginas)
 
-#OPERACION VACIA(EMPY)
-sin_paginas = len(Historial_navegacion) ==0
-print("¿El historial esta vacio?", sin_paginas)
+        #Recorrer hasta el ultimo nodo
+        actual = self.cabeza
+        while actual.sig:
+            actual = actual.sig
+
+
+        #Enlazar en ambas direciones
+        actual.sig = nuevo
+        nuevo.ant = actual
+
+    def mostrar(self):
+        actual = self.cabeza
+        elementos = []
+        while actual:
+            elementos.append(str(actual.dato))
+            actual = actual.sig
+        print(" -- ".join(elementos))
+
+
+#Uso de la lista Doble
+lista = ListaDoble()
+lista.agregar(10)
+lista.agregar(20)
+lista.agregar(30)
+
+lista.mostrar()
